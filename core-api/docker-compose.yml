@@ -1,0 +1,33 @@
+services:
+  api:
+    build: .
+    container_name: local-ai-api
+    depends_on:
+      - db
+    env_file:
+      - ../.env
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    networks:
+      - ia-network
+
+  db:
+    image: postgres:15-alpine
+    container_name: postgres-db
+    restart: always
+    env_file:
+      - ../.env
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - ia-network
+
+volumes:
+  postgres_data:
+
+networks:
+  ia-network:
+    external: true

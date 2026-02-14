@@ -1,0 +1,10 @@
+# Orquestrador Geral para Desenvolvimento Local
+# Requer Docker Compose v2.20+
+include:
+  - path: inference-engine/docker-compose.yml
+  - path: core-api/docker-compose.yml
+  - path: web-portal/docker-compose.yml
+
+networks:
+  ia-network:
+    external: true
